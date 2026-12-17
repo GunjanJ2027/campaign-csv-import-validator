@@ -1,0 +1,23 @@
+name: C++17 build and sample run
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Compile with C++17
+        run: g++ -std=c++17 -Wall -Wextra -O2 main.cpp -o campaign_validator
+      - name: Run sample CSV
+        run: ./campaign_validator data/sample_leads.csv accepted.csv rejected.csv
+      - name: Upload accepted and rejected CSVs
+        uses: actions/upload-artifact@v4
+        with:
+          name: import-validation-results
+          path: |
+            accepted.csv
+            rejected.csv
